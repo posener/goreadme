@@ -279,6 +279,26 @@ func (r *GoReadme) get(ctx context.Context, name string) (*pkg, error) {
 		}
 	}
 
+	// Method sections require both Types and Methods. Otherwise keep
+	// method examples in the package examples section.
+	if !r.config.Types || !r.config.Methods {
+		for _, typ := range p.Types {
+			for _, method := range typ.Methods {
+				for _, e := range method.Examples {
+					name := typ.Name + "." + method.Name
+					if e.Name != "" {
+						name += " (" + e.Name + ")"
+					}
+					e.Name = name
+					if e.Doc == "" {
+						e.Doc = method.Doc
+					}
+					p.Examples = append(p.Examples, e)
+				}
+			}
+		}
+	}
+
 	if p.IsCmd {
 		// TODO: make this better
 		p.Name = filepath.Base(name)

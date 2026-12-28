@@ -38,3 +38,27 @@ type ExampleTypeInt struct { ... }
 ```
 
 ExampleTypeInt is a one-liner type
+
+## Examples
+
+### ExampleType.ExampleMethod
+
+ExampleMethod is a method on ExampleType.
+
+```go
+
+var example ExampleType
+example.ExampleMethod()
+
+```
+
+### ExampleType.ExampleMethod (Pointer)
+
+ExampleMethod is a method on ExampleType.
+
+```go
+
+example := new(ExampleType)
+example.ExampleMethod()
+
+```

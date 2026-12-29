@@ -90,3 +90,20 @@ func loadConfig(t *testing.T, dir string) Config {
 func readmeFileName(dir string) string {
 	return dir + "/README.md"
 }
+
+func TestMethodExamples(t *testing.T) {
+	for _, tc := range []struct {
+		config Config
+		count  int
+	}{
+		{Config{}, 2},
+		{Config{Types: true}, 2},
+		{Config{Types: true, Methods: true}, 2},
+		{Config{SkipExamples: true}, 0},
+	} {
+		var buf bytes.Buffer
+		err := gr.WithConfig(tc.config).Create(context.Background(), "./testdata/pkg8_types", &buf)
+		require.NoError(t, err)
+		assert.Equal(t, tc.count, bytes.Count(buf.Bytes(), []byte("example.ExampleMethod()")), "%+v", tc.config)
+	}
+}
